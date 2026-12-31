@@ -1,0 +1,92 @@
+﻿EK LAUNCHER — КАК ДЕЛАТЬ МОДЫ
+Составлено по коду игры версии 1.3.1210. Не всё проверено на телефоне.
+
+1. ЧТО ТАКОЕ МОД
+Обычный zip, внутри папка data/ с файлами, которые заменяют игровые:
+
+    my_mod.zip
+    └── data/
+        └── rules/
+            └── items.txt
+
+Клади только те файлы, которые менял. Файл заменяется ЦЕЛИКОМ.
+
+2. ПЕРВЫЙ МОД ЗА 5 ШАГОВ
+  1) В лаунчере открой сборку -> "Выгрузить правила для правки".
+  2) Распакуй rules.zip (например, в ZArchiver). Внутри data/rules/.
+  3) Поменяй что-нибудь в .txt.
+  4) Запакуй в zip папку data (не rules и не её содержимое).
+  5) Сборка -> "Добавить мод (zip)" -> "Установить эту сборку".
+Перед установкой экспортируй сейвы.
+
+3. КАК УСТРОЕНЫ ТАБЛИЦЫ
+- Одна строка = одна запись, столбцы разделены клавишей TAB.
+- Не заменяй TAB пробелами и не удаляй пустые столбцы.
+- Сохраняй в той же кодировке, что была. Большинство в UTF-8,
+  а loot.txt в UTF-16.
+- Первый столбец обычно ID. Не меняй ID существующих записей:
+  на них ссылаются сейвы и другие таблицы.
+
+4. ПРЕДМЕТЫ (items.txt), номера столбцов с 1
+   1  ID                    11  бонус HP
+   5  бонус брони           12  бонус маны
+   6  сопротивления         19  действия при подборе
+   9  цена                  21  действия при использовании
+  10  значок                22  расход маны
+Совет: для начала поменяй цену или бонус HP у знакомого предмета.
+
+5. СКРИПТЫ ДЕЙСТВИЙ
+Пишутся так:   действие#значение;действие#значение
+Знак # обязателен у каждого действия, иначе игра его пропустит.
+Примеры:
+    GainHP#15            восстановить 15 HP
+    GainGold#100         дать 100 золота
+    GainXP#50;GainHP#5   опыт и немного здоровья
+Формат значения у остальных действий смотри в готовых строках игры.
+
+Все действия:
+SetVariable, IncVariable, DecVariable, GainItem, LoseItem, LoseItems,
+GainItems, GainXP, GainHP, GainMana, GainGold, LoseGold, GetHPFull,
+LesserRestoration, CircleRestoration, LoseHP, LoseHPShock, LoseHPToxic,
+LoseHPFire, LoseHPCold, LoseHPDeath, Travel, NPCGoTo, NPCSpawn,
+NPCDespawn, NPCHostile, NPCFollow, NPCAttack, NPCWait, NPCDontWait,
+NPCStopFollowing, NPCMoveRandom, Disband, DisbandParty, HideParty,
+ShowParty, LoseInventory, RecoverInventory, GainShield, GainMight,
+GainInvis, GainSpeed, GainEffect, GainResistDeath, GainResistFire,
+GainResistCold, GainResistToxic, GainResistShock, GainResistSpirit,
+PoisonWeapon, StartConversation, StartItemConversation, Sleep, SaveGame,
+Particle, Recall, Teleport, Detect, NPCTryToDespawn, OpenShop,
+GainTrait, GainSkillPoint, ItemActivate, ItemDeactivate, ItemHide,
+ItemShow, ItemBlockView, ItemUnblockView, ItemWalkable, ItemUnwalkable,
+PlayerRobbed, StopRender, StartRender, OpenWorldContainer,
+ResetPlayerSkills, ResetPlayerTraits, ResetCompanion, TrainSkill,
+ForgetPlayerAdvancedSkills, FullRest, GainRandomHP, Summon, TurnUndead,
+DestroyShards, HurtNPC, OpenVault, TolCurse, EndTolCurse, HalfRecovery,
+GainBagHolding, FullRecovery, DisbandAll, PlanarBinding, EndGame,
+LoseArenaItems, UpgradeCompanion
+
+Все условия:
+PlayerHasItem, PlayerHasntItem, PlayerHasItems, PlayerHasGold,
+PlayerHasntGold, NPCisFollower, NPCisInParty, NPCisntInParty, IsInParty,
+NPCinArea, NPCNotinArea, NPCisNotInParty, NPCIsntWaiting, NPCIsWaiting,
+PlayerIsClass, PlayerIsntClass, PlayerIsLevel, HasFollower,
+HasNoFollower, AreaIs, AreaIsnt, HasCompanion, HasNoCompanion,
+PlayerIsntLevel, PlayerIsWounded, VariableGreater, VariableEqual,
+VariableLower, IsItemActive, IsItemInactive, isItemHidden, isRegistered,
+NPCIsDead, NPCIsntDead, PlayerHasGuild, PlayerIsMale, PlayerIsFemale,
+isNight, isDay, HasParty, Hostiles, FadedIn
+
+6. ЧЕГО ОДНИМИ .TXT НЕ СДЕЛАТЬ
+Новые механики, новые эффекты скиллов, новые элементы интерфейса.
+Для этого нужно менять код игры.
+
+7. ЕСЛИ СЛОМАЛОСЬ
+- Игра вылетает: проверь TAB, число столбцов и кодировку.
+- Изменений нет: проверь, что в zip путь начинается с data/.
+- Два мода меняют один файл: останется добавленный позже.
+- Убрать один мод из сборки нельзя: удали сборку и собери заново.
+
+8. ПЕРЕД ПУБЛИКАЦИЕЙ
+Укажи версию игры и что мод меняет. Не выкладывай apk игры и её код.
+Таблицы игры принадлежат разработчикам: публикуй только свои изменения
+в разумном объёме и лучше спроси их разрешения.
