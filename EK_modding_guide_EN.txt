@@ -1,0 +1,94 @@
+﻿EK LAUNCHER - MODDING GUIDE
+Based on the code of game version 1.3.1210. Not everything is tested on a phone.
+Note: the launcher buttons are in Russian; their names are quoted as shown.
+
+1. WHAT A MOD IS
+A regular zip with a data/ folder holding files that replace the game's files:
+
+    my_mod.zip
+    └── data/
+        └── rules/
+            └── items.txt
+
+Include only the files you changed. A file is replaced AS A WHOLE.
+
+2. YOUR FIRST MOD IN 5 STEPS
+  1) Open a build and tap "Выгрузить правила для правки" (export rules).
+  2) Unzip rules.zip (e.g. with ZArchiver). The files are in data/rules/.
+  3) Change something in a .txt file.
+  4) Zip the data folder itself (not rules, not just its contents).
+  5) In the build: "Добавить мод (zip)" (add mod), then
+     "Установить эту сборку" (install this build).
+Export your saves before installing.
+
+3. HOW THE TABLES WORK
+- One line = one entry. Columns are separated by TAB.
+- Do not replace TABs with spaces and do not delete empty columns.
+- Save in the original encoding. Most files are UTF-8,
+  loot.txt is UTF-16.
+- The first column is usually the ID. Do not change existing IDs:
+  saves and other tables refer to them.
+
+4. ITEMS (items.txt), columns counted from 1
+   1  ID                    11  HP bonus
+   5  armor bonus           12  mana bonus
+   6  resistances           19  actions on pickup
+   9  price                 21  actions on use
+  10  icon                  22  mana cost
+Tip: start by changing the price or HP bonus of an item you know.
+
+5. ACTION SCRIPTS
+Format:   action#value;action#value
+Every action needs the # sign, otherwise the game skips it.
+Examples:
+    GainHP#15            restore 15 HP
+    GainGold#100         give 100 gold
+    GainXP#50;GainHP#5   XP and a little health
+For the value format of other actions, check existing lines in the game files.
+
+All actions:
+SetVariable, IncVariable, DecVariable, GainItem, LoseItem, LoseItems,
+GainItems, GainXP, GainHP, GainMana, GainGold, LoseGold, GetHPFull,
+LesserRestoration, CircleRestoration, LoseHP, LoseHPShock, LoseHPToxic,
+LoseHPFire, LoseHPCold, LoseHPDeath, Travel, NPCGoTo, NPCSpawn,
+NPCDespawn, NPCHostile, NPCFollow, NPCAttack, NPCWait, NPCDontWait,
+NPCStopFollowing, NPCMoveRandom, Disband, DisbandParty, HideParty,
+ShowParty, LoseInventory, RecoverInventory, GainShield, GainMight,
+GainInvis, GainSpeed, GainEffect, GainResistDeath, GainResistFire,
+GainResistCold, GainResistToxic, GainResistShock, GainResistSpirit,
+PoisonWeapon, StartConversation, StartItemConversation, Sleep, SaveGame,
+Particle, Recall, Teleport, Detect, NPCTryToDespawn, OpenShop,
+GainTrait, GainSkillPoint, ItemActivate, ItemDeactivate, ItemHide,
+ItemShow, ItemBlockView, ItemUnblockView, ItemWalkable, ItemUnwalkable,
+PlayerRobbed, StopRender, StartRender, OpenWorldContainer,
+ResetPlayerSkills, ResetPlayerTraits, ResetCompanion, TrainSkill,
+ForgetPlayerAdvancedSkills, FullRest, GainRandomHP, Summon, TurnUndead,
+DestroyShards, HurtNPC, OpenVault, TolCurse, EndTolCurse, HalfRecovery,
+GainBagHolding, FullRecovery, DisbandAll, PlanarBinding, EndGame,
+LoseArenaItems, UpgradeCompanion
+
+All conditions:
+PlayerHasItem, PlayerHasntItem, PlayerHasItems, PlayerHasGold,
+PlayerHasntGold, NPCisFollower, NPCisInParty, NPCisntInParty, IsInParty,
+NPCinArea, NPCNotinArea, NPCisNotInParty, NPCIsntWaiting, NPCIsWaiting,
+PlayerIsClass, PlayerIsntClass, PlayerIsLevel, HasFollower,
+HasNoFollower, AreaIs, AreaIsnt, HasCompanion, HasNoCompanion,
+PlayerIsntLevel, PlayerIsWounded, VariableGreater, VariableEqual,
+VariableLower, IsItemActive, IsItemInactive, isItemHidden, isRegistered,
+NPCIsDead, NPCIsntDead, PlayerHasGuild, PlayerIsMale, PlayerIsFemale,
+isNight, isDay, HasParty, Hostiles, FadedIn
+
+6. WHAT .TXT FILES CANNOT DO
+New mechanics, new skill effects, new interface elements.
+These require changing the game code.
+
+7. TROUBLESHOOTING
+- The game crashes: check TABs, column count and encoding.
+- Nothing changed: make sure paths in the zip start with data/.
+- Two mods change the same file: the one added later wins.
+- A single mod cannot be removed from a build: delete the build and remake it.
+
+8. BEFORE PUBLISHING
+State the game version and what your mod changes. Never share the game apk
+or its code. The game tables belong to the developers: publish only a
+reasonable amount of your own changes, and preferably ask their permission.
